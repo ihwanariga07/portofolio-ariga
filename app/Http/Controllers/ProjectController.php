@@ -12,15 +12,7 @@ class ProjectController extends Controller
      */
     public function index()
     {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        return response()->json(Project::latest()->get());
     }
 
     /**
@@ -28,7 +20,20 @@ class ProjectController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|string',
+            'link_demo' => 'nullable|url',
+            'link_github' => 'nullable|url',
+        ]);
+
+        $project = Project::create($validated);
+
+        return response()->json([
+            'message' => 'Project berhasil ditambahkan',
+            'data' => $project
+        ], 201);
     }
 
     /**
@@ -36,15 +41,7 @@ class ProjectController extends Controller
      */
     public function show(Project $project)
     {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Project $project)
-    {
-        //
+        return response()->json($project);
     }
 
     /**
@@ -52,7 +49,20 @@ class ProjectController extends Controller
      */
     public function update(Request $request, Project $project)
     {
-        //
+        $validated = $request->validate([
+            'title' => 'sometimes|required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|string',
+            'link_demo' => 'nullable|url',
+            'link_github' => 'nullable|url',
+        ]);
+
+        $project->update($validated);
+
+        return response()->json([
+            'message' => 'Project berhasil diupdate',
+            'data' => $project
+        ]);
     }
 
     /**
@@ -60,6 +70,10 @@ class ProjectController extends Controller
      */
     public function destroy(Project $project)
     {
-        //
+        $project->delete();
+
+        return response()->json([
+            'message' => 'Project berhasil dihapus'
+        ]);
     }
 }
